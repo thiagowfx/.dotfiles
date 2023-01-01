@@ -1,0 +1,8 @@
+[.dotfiles]
+checkout = git clone --recurse --jobs=$(nproc) 'git@github.com:thiagowfx/.dotfiles.git' '.dotfiles'
+
+[.dotfiles-work]
+checkout = git clone --recurse --jobs=$(nproc) 'git@github.com:thiagowfx/dotfiles-work' '.dotfiles-work'
+chain = true
+
+# vim: ft=cfg
