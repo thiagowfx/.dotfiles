@@ -7,13 +7,15 @@ pull = update
 git_xl = git xl "$@"
 jobs = 2
 
+# keep-sorted start newline_separated=yes
 [.dotfiles]
-checkout = git clone 'git@github.com:thiagowfx/.dotfiles.git' '.dotfiles'
+	checkout = git clone 'git@github.com:thiagowfx/.dotfiles.git' '.dotfiles'
 
 [.dotfiles-work]
-checkout = git clone 'git@github.com:thiagowfx/.dotfiles-work.git' '.dotfiles-work'
-skip = lazy
+	checkout = git clone 'git@github.com:thiagowfx/.dotfiles-work.git' '.dotfiles-work'
+	skip = lazy
 
 [workspace/perrotta.dev]
-checkout = git clone 'git@github.com:thiagowfx/thiagowfx.github.io.git' 'perrotta.dev'
-skip = lazy
+	checkout = git clone 'git@github.com:thiagowfx/thiagowfx.github.io.git' 'perrotta.dev'
+	skip = lazy
+# keep-sorted end
