@@ -1,0 +1,9 @@
+#!/bin/sh
+# Git pager: prefer hunk, fall back to delta, then less.
+if command -v hunk >/dev/null 2>&1; then
+  exec hunk pager
+elif command -v delta >/dev/null 2>&1; then
+  exec delta
+else
+  exec less -R
+fi

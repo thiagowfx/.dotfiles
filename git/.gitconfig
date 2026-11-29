@@ -83,8 +83,8 @@
 	commitGraph = true
 	editor = vim
 	excludesfile = ~/.gitignore_global
-	# delta > diff-highlight > less; falls back to unpaged output if delta is missing
-	pager = delta --diff-highlight
+	# Prefer git-sensible-pager (hunk -> delta -> less); fall back to delta, then less.
+	pager = command -v git-sensible-pager >/dev/null 2>&1 && git-sensible-pager || delta || less -R
 
 [credential "https://gist.github.com"]
 	helper =
