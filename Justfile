@@ -1,7 +1,7 @@
 #!/usr/bin/env just --justfile
 # https://github.com/casey/just
 
-packages := "apk atuin bash claude dnf espanso gh ghostty git gitui i3 lf mr nvim pacman pi profile ssh starship sway tmux vim vscode worktrunk x11 zsh"
+packages := "apk atuin bash claude dnf espanso gh ghostty git gitui hunk i3 lf mr nvim pacman pi profile ssh starship sway tmux vim vscode worktrunk x11 zsh"
 packages_no_stow := "ssh_auto_tmux vendor"
 [private]
 _dotfiles_dir := justfile_directory()
@@ -40,6 +40,7 @@ stow:
         [ghostty]="ghostty"
         [git]="git"
         [gitui]="gitui"
+        [hunk]="hunk"
         [i3]="i3"
         [lf]="lf"
         [mr]="mr"
