@@ -48,7 +48,7 @@ disabled = false
 format = "[🧙](red) "
 
 [character]
-success_symbol = "[✔](green)"
+success_symbol = "[➜](green)"
 error_symbol = "[✗](red)"
 
 [custom.git_worktree]
