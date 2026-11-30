@@ -49,7 +49,7 @@ format = "[🧙](red) "
 
 [character]
 success_symbol = "[❯](green)"
-error_symbol = "[x](red)"
+error_symbol = "[✗](red)"
 
 [custom.git_worktree]
 command = "git rev-parse --show-toplevel 2>/dev/null | xargs basename"
