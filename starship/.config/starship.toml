@@ -1,4 +1,5 @@
 # Minimal starship config matching grml prompt
+command_timeout = 2000
 format = "$status$sudo$username$hostname$directory$git_branch$git_state$git_status${custom.git_worktree}${custom.github_pr}${env_var.AWS_PROFILE}$kubernetes$line_break$character"
 right_format = "$cmd_duration$jobs"
 add_newline = true
@@ -52,10 +53,10 @@ success_symbol = "[➜](green)"
 error_symbol = "[✗](red)"
 
 [custom.git_worktree]
-command = "git rev-parse --show-toplevel 2>/dev/null | xargs basename"
-when = "[ -f \"$(git rev-parse --show-toplevel 2>/dev/null)/.git\" ]"
+when = "git rev-parse --is-inside-work-tree"
 format = " [⎇ $output]($style)"
 style = "bold yellow"
+command = "git rev-parse --show-toplevel 2>/dev/null | xargs basename"
 
 [custom.github_pr]
 command = '''
