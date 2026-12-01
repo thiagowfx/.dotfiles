@@ -53,7 +53,7 @@ success_symbol = "[➜](green)"
 error_symbol = "[✗](red)"
 
 [custom.git_worktree]
-when = "git rev-parse --is-inside-work-tree"
+when = "[ -f \"$(git rev-parse --show-toplevel 2>/dev/null)/.git\" ]"
 format = " [⎇ $output]($style)"
 style = "bold yellow"
 command = "git rev-parse --show-toplevel 2>/dev/null | xargs basename"
