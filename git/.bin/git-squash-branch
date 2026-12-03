@@ -1,6 +1,9 @@
 #!/bin/sh
 #
-# git-squash-branch - Squash all commits in the current branch since branching from main branch
+# git-squash-branch - Squash all commits in the current branch since branching from a base branch
+#
+# Usage: git squash-branch [base-branch] [git-commit-args...]
+# Default base branch: main, or master when main does not exist
 
 set -e
 
@@ -28,8 +31,15 @@ if [ "$branch" = "HEAD" ]; then
   exit 1
 fi
 
-# Determine main branch (main or master)
-if git show-ref --verify --quiet refs/heads/main; then
+# Determine the base branch: first argument when it is not an option, else main or master
+if [ $# -gt 0 ] && [ "${1#-}" = "$1" ]; then
+  main_branch="$1"
+  shift
+  if ! git show-ref --verify --quiet "refs/heads/$main_branch"; then
+    echo "Error: Branch '$main_branch' not found"
+    exit 1
+  fi
+elif git show-ref --verify --quiet refs/heads/main; then
   main_branch="main"
 elif git show-ref --verify --quiet refs/heads/master; then
   main_branch="master"
@@ -38,7 +48,7 @@ else
   exit 1
 fi
 
-# Don't allow squashing the main branch
+# Don't allow squashing the base branch
 if [ "$branch" = "$main_branch" ]; then
   echo "Error: Cannot squash the $main_branch branch"
   exit 1
@@ -50,7 +60,7 @@ if ! git diff --quiet || ! git diff --cached --quiet; then
   exit 1
 fi
 
-# Find the merge base with main branch
+# Find the merge base with the base branch
 merge_base=$(git merge-base "$main_branch" "$branch")
 
 # Check if there are commits to squash
