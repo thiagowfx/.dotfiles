@@ -169,6 +169,23 @@ local function setup()
   })
 
   -- Set up LSP keymaps on attach
+  -- jsonls hardcodes trailing commas in jsonc as warnings; no server setting
+  -- overrides it (see jsonServer.js: trailingCommas = 'warning' for jsonc).
+  -- Drop them client-side so other syntax errors still surface.
+  vim.lsp.config('jsonls', {
+    handlers = {
+      ['textDocument/publishDiagnostics'] = function(err, result, ctx, config)
+        local bufnr = vim.uri_to_bufnr(result.uri)
+        if vim.bo[bufnr].filetype == 'jsonc' then
+          result.diagnostics = vim.tbl_filter(function(d)
+            return d.message ~= 'Trailing comma'
+          end, result.diagnostics)
+        end
+        return vim.lsp.diagnostic.on_publish_diagnostics(err, result, ctx, config)
+      end,
+    },
+  })
+
   vim.api.nvim_create_autocmd('LspAttach', {
     group = vim.api.nvim_create_augroup('UserLspConfig', { clear = true }),
     callback = function(ev)
