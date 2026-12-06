@@ -40,6 +40,7 @@ interface ContextUsage {
 
 export interface PowerlineState {
 	modelName: string;
+	modelCost?: { input: number; output: number };
 	modelReasoning: boolean;
 	thinkingLevel: string;
 	cwd: string;
@@ -167,14 +168,20 @@ function thinkingColor(level: string): ThinkingColor {
 	}
 }
 
-function buildSegments(state: PowerlineState, theme: ThemeLike): Segment[] {
+function buildSegments(state: PowerlineState, theme: ThemeLike, width: number): Segment[] {
 	const icons = state.nerdFonts
 		? { model: "\uEC19", folder: "\uF115", branch: "\uF126", context: "\uF1C0", cache: "\uF1C0", input: "\uF090" }
 		: { model: "", folder: "dir", branch: "⎇", context: "◫", cache: "cache", input: "in:" };
 	const segments: Segment[] = [];
 
 	const modelName = state.modelName.startsWith("Claude ") ? state.modelName.slice(7) : state.modelName;
-	segments.push(segment(truecolor("#d787af", withIcon(icons.model, modelName))));
+	let modelLabel = withIcon(icons.model, modelName);
+	const modelCost = state.modelCost;
+	if (modelCost && (modelCost.input > 0 || modelCost.output > 0)) {
+		const pricedLabel = `${modelLabel} · $${modelCost.input} in / $${modelCost.output} out per 1M`;
+		if (visibleWidth(pricedLabel) <= width - 2) modelLabel = pricedLabel;
+	}
+	segments.push(segment(truecolor("#d787af", modelLabel)));
 
 	if (state.modelReasoning) {
 		const level = state.thinkingLevel === "medium" ? "med" : state.thinkingLevel;
@@ -222,7 +229,7 @@ export function renderPowerline(width: number, state: PowerlineState, theme: The
 	let row = 0;
 	let rowWidth = 2;
 
-	for (const item of buildSegments(state, theme)) {
+	for (const item of buildSegments(state, theme, width)) {
 		const addedWidth = item.width + (rows[row].length > 0 ? separatorWidth : 0);
 		if (rowWidth + addedWidth <= width) {
 			rows[row].push(item);
@@ -249,6 +256,7 @@ function stateFrom(ctx: ExtensionContext, footerData: {
 	const model = ctx.model;
 	return {
 		modelName: model?.name || model?.id || "no-model",
+		modelCost: model?.cost,
 		modelReasoning: model?.reasoning === true,
 		thinkingLevel: ctx.thinkingLevel || "off",
 		cwd: ctx.cwd,
