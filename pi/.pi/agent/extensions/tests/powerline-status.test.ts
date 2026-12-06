@@ -39,9 +39,9 @@ function plain(value: string): string {
 }
 
 test("renders powerline content in package order", () => {
-	const lines = renderPowerline(200, state(), theme);
+	const lines = renderPowerline(200, state({ modelCost: { input: 5, output: 25 } }), theme);
 	assert.deepEqual(lines.map(plain), [
-		" Opus 5 | think:high | dir repo | ⎇ main | ◫ 50k/200k (25.0%) | cache in: 12k | main:$1.012 (sub) | codex 30% 5h | extra ",
+		" Opus 5 · $5 in / $25 out per 1M | think:high | dir repo | ⎇ main | ◫ 50k/200k (25.0%) | cache in: 12k | main:$1.012 (sub) | codex 30% 5h | extra ",
 	]);
 });
 
@@ -143,7 +143,7 @@ test("installs only custom footer behavior in TUI mode", () => {
 	const ctx = {
 		mode: "tui",
 		cwd: "/repo",
-		model: { id: "model", name: "Model", provider: "test", reasoning: false },
+		model: { id: "model", name: "Model", provider: "test", reasoning: false, cost: { input: 3, output: 15 } },
 		thinkingLevel: "off",
 		modelRegistry: { isUsingOAuth: () => false },
 		sessionManager: { getEntries: () => [] },
@@ -171,9 +171,29 @@ test("installs only custom footer behavior in TUI mode", () => {
 	);
 	const lines = component.render(80).map(plain);
 	assert.equal(lines.length, 1);
-	assert.match(lines[0] ?? "", /Model/);
+	assert.match(lines[0] ?? "", /Model · \$3 in \/ \$15 out per 1M/);
 	assert.match(lines[0] ?? "", /repo/);
 	assert.equal(renders, 1);
+
+	const narrow = component.render(24).map(plain).join("\n");
+	assert.match(narrow, /Model/);
+	assert.match(narrow, /repo/);
+	assert.doesNotMatch(narrow, /per 1M/);
+
+	const select = handlers.get("model_select");
+	assert.ok(select);
+	select({}, { ...ctx, model: { ...ctx.model, name: "Next", cost: { input: 0, output: 0.125 } } });
+	assert.equal(renders, 2);
+	assert.match(plain(component.render(80)[0]), /Next · \$0 in \/ \$0\.125 out per 1M/);
+
+	select({}, { ...ctx, model: { ...ctx.model, cost: { input: 0, output: 0 } } });
+	assert.doesNotMatch(plain(component.render(80)[0]), /per 1M/);
+
+	select({}, { ...ctx, model: undefined });
+	const noModel = plain(component.render(80)[0]);
+	assert.match(noModel, /no-model/);
+	assert.doesNotMatch(noModel, /per 1M/);
+
 	component.dispose();
 	assert.equal(unsubscribed, true);
 });

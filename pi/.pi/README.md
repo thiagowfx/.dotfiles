@@ -16,7 +16,8 @@ Personal [Pi](https://github.com/badlogic/pi-mono) agent configuration, managed 
 - **Powerline status** — compact footer inspired by
   [`pi-powerline-footer`](https://pi.dev/packages/pi-powerline-footer?name=status), for model, thinking level,
   directory, branch, context, cache, main-session cost, and prioritized extension statuses; no editor, welcome,
-  queue, or shell extras.
+  queue, or shell extras. Shows base catalog input and output rates in USD per million tokens next to the
+  model name when either rate is nonzero and the label fits. These rates are separate from session spend.
 - **Prompt stash** — queue drafts with `Ctrl+s`, restore with `Ctrl+Shift+s`, or manage via `/stash`.
 - **Command aliases** — `/clear` → `/new`; `/rename` → `/name`.
 - **Dangerous command guard** — parses agent-issued shell with Tree-sitter, then blocks known destructive
