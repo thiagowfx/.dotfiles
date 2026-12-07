@@ -59,6 +59,15 @@ cdg() {
 	fi
 }
 
+cdf() {
+	# This file is sourced by bash and zsh, both of which support local.
+	# shellcheck disable=SC3043
+	local dir
+
+	dir=$(find . -maxdepth 1 -type d -not -path '.' -not -path './.git' 2>/dev/null | sort | fzf) || return
+	[ -n "$dir" ] && cd "$dir" || return
+}
+
 # muscle memory
 alias unstow="stow -D"
 
