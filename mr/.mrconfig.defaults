@@ -12,6 +12,8 @@ jobs = 6
 # lines, leaving only the flagged repos. This cannot be defaulted per-action (mr only honors
 # -m/-q as CLI flags, not via config).
 wip =
+ # mr pipes child stdout, so [ -t 1 ] is always false here; emit bold unconditionally.
+ b=$(printf '\033[1;36m'); r=$(printf '\033[0m')
  reasons=""
  cur=$(git symbolic-ref --quiet --short HEAD 2>/dev/null || echo "(detached)")
  def=$(git symbolic-ref --quiet --short refs/remotes/origin/HEAD 2>/dev/null | sed 's|^origin/||')
@@ -20,5 +22,5 @@ wip =
  extra=$(git for-each-ref --format='%(refname:short)' refs/heads | grep -vx "$cur" | grep -vx "$def" || true)
  if [ -n "$extra" ]; then reasons="$reasons +branches"; fi
  if [ -n "$(git status --porcelain)" ]; then reasons="$reasons dirty"; fi
- if [ -n "$reasons" ]; then printf '%s [%s]\n' "$MR_REPO" "${reasons# }"; fi
+ if [ -n "$reasons" ]; then printf '%s [%s]\n' "${b}${MR_REPO}${r}" "${reasons# }"; fi
  if [ -n "$extra" ]; then echo "$extra" | sed 's/^/  /'; fi
