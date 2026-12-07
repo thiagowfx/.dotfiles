@@ -64,7 +64,7 @@ cdf() {
 	# shellcheck disable=SC3043
 	local dir
 
-	dir=$(find . -maxdepth 1 -type d -not -path '.' -not -path './.git' 2>/dev/null | sort | fzf) || return
+	dir=$(find . -maxdepth 1 -type d -not -path '.' -not -path './.git' 2>/dev/null | sort -r | fzf) || return
 	[ -n "$dir" ] && cd "$dir" || return
 }
 
