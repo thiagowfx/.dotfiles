@@ -17,7 +17,8 @@ wip =
  def=$(git symbolic-ref --quiet --short refs/remotes/origin/HEAD 2>/dev/null | sed 's|^origin/||')
  if [ -z "$def" ]; then if git show-ref --verify --quiet refs/heads/main; then def=main; elif git show-ref --verify --quiet refs/heads/master; then def=master; fi; fi
  if [ -n "$def" ] && [ "$cur" != "$def" ]; then reasons="$reasons branch:$cur"; fi
- n=$(git for-each-ref --format='%(refname)' refs/heads | wc -l | tr -d ' ')
- if [ "$n" -gt 1 ]; then reasons="$reasons +$((n-1))_branches"; fi
+ extra=$(git for-each-ref --format='%(refname:short)' refs/heads | grep -vx "$cur" | grep -vx "$def" || true)
+ if [ -n "$extra" ]; then reasons="$reasons +branches"; fi
  if [ -n "$(git status --porcelain)" ]; then reasons="$reasons dirty"; fi
  if [ -n "$reasons" ]; then printf '%s [%s]\n' "$MR_REPO" "${reasons# }"; fi
+ if [ -n "$extra" ]; then echo "$extra" | sed 's/^/  /'; fi
