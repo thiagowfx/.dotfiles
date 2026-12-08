@@ -13,7 +13,7 @@
 
 # atuin: https://docs.atuin.sh/
 # MUST come after fzf — both bind C-r, last one wins.
-(( $+commands[atuin] )) && eval "$(atuin init zsh --disable-up-arrow)"
+(( $+commands[atuin] )) && eval "$(atuin init zsh)"
 
 # worktrunk: https://worktrunk.dev/
 (( $+commands[wt] )) && eval "$(wt config shell init zsh)"

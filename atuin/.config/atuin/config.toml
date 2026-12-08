@@ -33,7 +33,7 @@ sync_address = "https://atuin.perrotta.dev"
 
 ## which keys `atuin init` binds to interactive search
 # bind_ctrl_r = true
-# bind_up_arrow = true
+bind_up_arrow = false
 
 ## whether `atuin init` binds ctrl-t to `atuin resume`. only applies when
 ## `threads.enabled` is true.
@@ -52,7 +52,7 @@ sync_address = "https://atuin.perrotta.dev"
 ## which filter mode to use when atuin is invoked from a shell up-key binding
 ## the accepted values are identical to those of "filter_mode"
 ## leave unspecified to use same mode set in "filter_mode"
-filter_mode_shell_up_key_binding = "directory"
+# filter_mode_shell_up_key_binding = "directory"
 
 ## With workspace filtering enabled, Atuin will filter for commands executed
 ## in any directory within a repository tree, Git or Jujutsu (default: true).
