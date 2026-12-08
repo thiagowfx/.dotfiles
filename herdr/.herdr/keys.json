@@ -1,6 +1,0 @@
-{
-  "global": {
-    "cmd-pagedown": "space.next",
-    "cmd-pageup": "space.prev"
-  }
-}
