@@ -135,6 +135,14 @@ repos:
         files: ^README\.md$
   - repo: local
     hooks:
+      - id: atuin-config
+        name: Validate atuin config
+        entry: >-
+          sh -c 'if command -v atuin >/dev/null 2>&1; then
+          ATUIN_CONFIG_DIR="$PWD/atuin/.config/atuin" atuin config check; fi'
+        language: system
+        files: ^atuin/\.config/atuin/config\.toml$
+        pass_filenames: false
       - id: forbid-apple
         name: Forbid the word "apple"
         entry: '(?i)apple'
