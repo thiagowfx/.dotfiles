@@ -40,7 +40,9 @@ stow:
         [ghostty]="ghostty"
         [git]="git"
         [gitui]="gitui"
-        [herdr]="herdr-core"
+        # The herdr package ships the Herdr.app (GUI) config, so gate on the
+        # .app rather than the herdr-core CLI binary.
+        [herdr]="/Applications/Herdr.app/Contents/MacOS/Herdr"
         [hunk]="hunk"
         [i3]="i3"
         [lf]="lf"
