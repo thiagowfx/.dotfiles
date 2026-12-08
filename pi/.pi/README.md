@@ -17,7 +17,7 @@ Personal [Pi](https://github.com/badlogic/pi-mono) agent configuration, managed 
   [`pi-powerline-footer`](https://pi.dev/packages/pi-powerline-footer?name=status), for model, thinking level,
   directory, branch, context, cache, main-session cost, and prioritized extension statuses; no editor, welcome,
   queue, or shell extras. Shows base catalog input and output rates in USD per million tokens next to the
-  model name when either rate is nonzero and the label fits (for example, `$2 in, $10 out / 1M`).
+  model name when either rate is nonzero and the label fits (for example, `$2 in, $10 out`).
   These rates are separate from session spend.
 - **Prompt stash** — queue drafts with `Ctrl+s`, restore with `Ctrl+Shift+s`, or manage via `/stash`.
 - **Command aliases** — `/clear` → `/new`; `/rename` → `/name`.

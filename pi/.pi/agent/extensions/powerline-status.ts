@@ -178,7 +178,7 @@ function buildSegments(state: PowerlineState, theme: ThemeLike, width: number): 
 	let modelLabel = withIcon(icons.model, modelName);
 	const modelCost = state.modelCost;
 	if (modelCost && (modelCost.input > 0 || modelCost.output > 0)) {
-		const pricedLabel = `${modelLabel} · $${modelCost.input} in, $${modelCost.output} out / 1M`;
+		const pricedLabel = `${modelLabel} · $${modelCost.input} in, $${modelCost.output} out`;
 		if (visibleWidth(pricedLabel) <= width - 2) modelLabel = pricedLabel;
 	}
 	segments.push(segment(truecolor("#d787af", modelLabel)));
