@@ -41,8 +41,9 @@ function plain(value: string): string {
 test("renders powerline content in package order", () => {
 	const lines = renderPowerline(200, state({ modelCost: { input: 5, output: 25 } }), theme);
 	assert.deepEqual(lines.map(plain), [
-		" Opus 5 · $5 in, $25 out / 1M | think:high | dir repo | ⎇ main | ◫ 50k/200k (25.0%) | cache in: 12k | main:$1.012 (sub) | codex 30% 5h | extra ",
+		" Opus 5 · $5 in, $25 out | think:high | dir repo | ⎇ main | ◫ 50k/200k (25.0%) | cache in: 12k | main:$1.012 (sub) | codex 30% 5h | extra ",
 	]);
+	assert.equal(plain(renderPowerline(25, state({ modelCost: { input: 5, output: 25 } }), theme)[0]), " Opus 5 · $5 in, $25 out ");
 });
 
 test("moves whole segments to second row and respects width", () => {
@@ -171,11 +172,11 @@ test("installs only custom footer behavior in TUI mode", () => {
 	);
 	const lines = component.render(80).map(plain);
 	assert.equal(lines.length, 1);
-	assert.match(lines[0] ?? "", /Model · \$3 in, \$15 out \/ 1M/);
+	assert.match(lines[0] ?? "", /Model · \$3 in, \$15 out/);
 	assert.match(lines[0] ?? "", /repo/);
 	assert.equal(renders, 1);
 
-	const narrow = component.render(24).map(plain).join("\n");
+	const narrow = component.render(23).map(plain).join("\n");
 	assert.match(narrow, /Model/);
 	assert.match(narrow, /repo/);
 	assert.doesNotMatch(narrow, /\$/);
@@ -184,7 +185,7 @@ test("installs only custom footer behavior in TUI mode", () => {
 	assert.ok(select);
 	select({}, { ...ctx, model: { ...ctx.model, name: "Next", cost: { input: 0, output: 0.125 } } });
 	assert.equal(renders, 2);
-	assert.match(plain(component.render(80)[0]), /Next · \$0 in, \$0\.125 out \/ 1M/);
+	assert.match(plain(component.render(80)[0]), /Next · \$0 in, \$0\.125 out/);
 
 	select({}, { ...ctx, model: { ...ctx.model, cost: { input: 0, output: 0 } } });
 	assert.doesNotMatch(plain(component.render(80)[0]), /\$/);
