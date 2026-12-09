@@ -1,0 +1,41 @@
+#!/bin/sh
+#
+# git-pull-default - Fast-forward the local default branch to its upstream
+#
+# Works from any branch: the default branch is updated without switching to it.
+
+set -e
+
+if [ "$(git rev-parse --is-inside-work-tree 2>/dev/null)" != "true" ]; then
+  echo "Error: Not in a git repository"
+  exit 1
+fi
+
+if command -v wt >/dev/null 2>&1; then
+  default_branch=$(wt config state default-branch 2>/dev/null) || true
+fi
+
+if [ -z "$default_branch" ]; then
+  if git show-ref --verify --quiet refs/heads/master; then
+    default_branch="master"
+  elif git show-ref --verify --quiet refs/heads/main; then
+    default_branch="main"
+  else
+    default_branch=$(git symbolic-ref refs/remotes/origin/HEAD 2>/dev/null | sed 's@^refs/remotes/origin/@@')
+  fi
+fi
+
+if [ -z "$default_branch" ]; then
+  echo "Error: Could not determine default branch"
+  exit 1
+fi
+
+current_branch=$(git branch --show-current)
+
+if [ "$current_branch" = "$default_branch" ]; then
+  # On the default branch: a refspec fetch would refuse to update it, so merge
+  exec git pull --ff-only origin "$default_branch"
+else
+  # Refspec fetch fast-forwards the local branch without switching to it
+  exec git fetch origin "$default_branch:$default_branch"
+fi
