@@ -1,5 +1,4 @@
 # Local DNF cache for `container run`. For local development only; CI must pull fresh packages.
-
 if (( $+commands[container] )); then
   [[ -d "$HOME/.cache/dnf" ]] || { mkdir -p "$HOME/.cache/dnf" && chmod 777 "$HOME/.cache/dnf"; }
   alias container-cached='container run -it --rm \
