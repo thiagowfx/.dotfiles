@@ -162,6 +162,14 @@ repos:
         language: script
         pass_filenames: false
         always_run: true
+      - id: ls-lint
+        name: Lint file and directory names
+        entry: ls-lint
+        language: node
+        additional_dependencies:
+          - '@ls-lint/ls-lint@2.3.1'
+        pass_filenames: false
+        stages: [pre-commit]
       - id: no-hardcoded-home
         name: no hardcoded /Users paths
         entry: scripts/check_no_hardcoded_home.sh
