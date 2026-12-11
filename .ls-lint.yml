@@ -13,6 +13,7 @@ ls:
 
 ignore:
   # keep-sorted start
+  - .git
   - nvim/.config/nvim/lazy.nvim
   - vendor
   - vim/.vim/plugged
