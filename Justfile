@@ -2,7 +2,8 @@
 # https://github.com/casey/just
 
 packages := "apk atuin bash claude espanso gh ghostty git gitui herdr hunk i3 lf mr nvim pacman pi profile ssh starship sway tmux vim vscode worktrunk x11 zsh"
-packages_no_stow := "ssh_auto_tmux vendor"
+# Top-level directories that are not stow packages.
+packages_no_stow := "scripts ssh_auto_tmux vendor"
 [private]
 _dotfiles_dir := justfile_directory()
 target_dir := env_var("HOME")
