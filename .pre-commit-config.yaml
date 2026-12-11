@@ -158,13 +158,13 @@ repos:
         language: system
       - id: justfile-stow-dirs
         name: every stow directory is in the Justfile
-        entry: scripts/check-justfile-stow.sh
+        entry: scripts/check_justfile_stow.sh
         language: script
         pass_filenames: false
         always_run: true
       - id: no-hardcoded-home
         name: no hardcoded /Users paths
-        entry: scripts/check-no-hardcoded-home.sh
+        entry: scripts/check_no_hardcoded_home.sh
         language: script
         types: [text]
       - id: pinned-pi-npm-packages
