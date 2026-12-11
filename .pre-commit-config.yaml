@@ -156,6 +156,12 @@ repos:
         entry: sh -c 'command -v ghostty >/dev/null 2>&1 && ghostty +validate-config --config-file=ghostty/.config/ghostty/config || echo "ghostty not installed, skipping validation"'
         pass_filenames: false
         language: system
+      - id: justfile-stow-dirs
+        name: every stow directory is in the Justfile
+        entry: scripts/check-justfile-stow.sh
+        language: script
+        pass_filenames: false
+        always_run: true
       - id: no-hardcoded-home
         name: no hardcoded /Users paths
         entry: scripts/check-no-hardcoded-home.sh
