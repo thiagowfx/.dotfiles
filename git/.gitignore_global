@@ -194,6 +194,9 @@ tags
 # Pi
 .pi/team/
 .pi/sandbox.json
+# LLM prompt queues (per-repo scratch files for future agent sessions)
+PROMPT.md
+
 
 # Ansible
 *.lock
