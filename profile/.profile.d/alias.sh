@@ -21,6 +21,14 @@ if command -v direnv >/dev/null 2>&1; then
 	alias de='if [ -f .envrc.local ]; then direnv edit .envrc.local; else direnv edit .envrc; fi'
 fi
 
+# PROMPT.md
+dp() {
+	if [ ! -f PROMPT.md ]; then
+		printf '%s\n' '- [ ] ' >PROMPT.md
+	fi
+	"$EDITOR" PROMPT.md
+}
+
 # misspellings
 alias t=git
 alias it=git
