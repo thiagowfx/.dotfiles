@@ -44,7 +44,7 @@
     "cmd-shift-enter": "pane.zoom",
     "cmd-shift-l": "layout.switch",
     "cmd-shift-p": "app.palette",
-    "cmd-shift-w": "tab.close",
+    "cmd-shift-w": "mod.open:close-tab",
     "cmd-t": "tab.new",
     "cmd-w": "pane.close",
     "ctrl-1": "space.select:1",
@@ -60,6 +60,9 @@
     "ctrl-tab": "tab.next",
     "f2": "tab.rename",
     "shift-f2": "space.rename"
+  },
+  "mod:close-tab": {
+    "cmd-shift-w": "close-tab.confirm"
   },
   "terminal": {
     "alt-backspace": "send:\u0017",
