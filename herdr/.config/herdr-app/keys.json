@@ -46,7 +46,7 @@
     "cmd-shift-p": "app.palette",
     "cmd-shift-w": "mod.open:close-tab",
     "cmd-t": "tab.new",
-    "cmd-w": "pane.close",
+    "cmd-w": "mod.open:close-pane",
     "ctrl-1": "space.select:1",
     "ctrl-2": "space.select:2",
     "ctrl-3": "space.select:3",
@@ -60,6 +60,9 @@
     "ctrl-tab": "tab.next",
     "f2": "tab.rename",
     "shift-f2": "space.rename"
+  },
+  "mod:close-pane": {
+    "cmd-w": "close-pane.confirm"
   },
   "mod:close-tab": {
     "cmd-shift-w": "close-tab.confirm"
