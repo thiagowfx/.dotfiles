@@ -240,7 +240,7 @@ rb = "wt rename {{ args }}"
 rm = "wt remove -D {{ args }}"
 tui = "wt switch {{ args }}"
 world = "wt step prune {{ args }}"
-xl = "wt list {{ args }}"
+xl = "wt list --minimal {{ args }}"
 #
 # Aliases defined here apply to all projects. For project-specific aliases, use the project config (https://worktrunk.dev/config/#project-configuration) `[aliases]` section instead.
 #
