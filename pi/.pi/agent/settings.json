@@ -36,9 +36,10 @@
     "npm:@zeldrisho/pi-web-fetch@0.18.3"
   ],
   "retry": {
-    "baseDelayMs": 2000,
+    "baseDelayMs": 5000,
     "enabled": true,
-    "maxRetries": 5
+    "maxAgentDelayMs": 120000,
+    "maxRetries": 10
   },
   "treeFilterMode": "no-tools",
   "tuiMode": "fullscreen"
