@@ -148,6 +148,9 @@ worktree-path = "{{ repo_path }}/.worktrees/{{ branch | sanitize }}"
 # [aliases]
 # greet = "echo Hello from {{ branch }}"
 # url = "echo http://localhost:{{ branch | hash_port }}"
+[list]
+timeout-ms = 2000
+
 [aliases]
 add = "wt switch --create {{ args }}"
 bd = "wt remove -D {{ args }}"
@@ -240,7 +243,7 @@ rb = "wt rename {{ args }}"
 rm = "wt remove -D {{ args }}"
 tui = "wt switch {{ args }}"
 world = "wt step prune {{ args }}"
-xl = "wt list --minimal {{ args }}"
+xl = "wt list {{ args }}"
 #
 # Aliases defined here apply to all projects. For project-specific aliases, use the project config (https://worktrunk.dev/config/#project-configuration) `[aliases]` section instead.
 #
