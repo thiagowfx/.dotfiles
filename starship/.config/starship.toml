@@ -21,11 +21,11 @@ format = "@$hostname"
 [directory]
 truncation_length = 10
 truncate_to_repo = false
-format = " [$path](bold) "
+format = " [$path](bold)"
 
 [git_branch]
 symbol = "git:"
-format = "[$symbol$branch](bold cyan)"
+format = " [$symbol$branch](bold cyan)"
 
 [git_state]
 format = "|[$state]()"
