@@ -47,7 +47,7 @@ style = "bold yellow"
 
 [direnv]
 disabled = false
-format = " [\\[direnv:$loaded/$allowed\\]](bold 208)"
+format = " [\\[direnv:$loaded/$allowed\\]](#5277C3)"
 
 [sudo]
 disabled = false
