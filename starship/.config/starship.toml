@@ -1,6 +1,6 @@
 # Minimal starship config matching grml prompt
 command_timeout = 2000
-format = "$status$sudo$username$hostname$directory$git_branch$git_state$git_status${custom.git_worktree}${custom.github_pr}$aws$kubernetes$line_break$character"
+format = "$status$sudo$username$hostname$directory$git_branch$git_state$git_status${custom.git_worktree}${custom.github_pr}$aws$kubernetes$direnv$line_break$character"
 right_format = "$cmd_duration$jobs"
 add_newline = true
 
@@ -44,6 +44,10 @@ format = "[$number](cyan) "
 force_display = true
 format = " [\\[AWS:$profile( \\($region\\))\\]]($style)"
 style = "bold yellow"
+
+[direnv]
+disabled = false
+format = " [\\[direnv:$loaded/$allowed\\]](bold cyan)"
 
 [sudo]
 disabled = false
