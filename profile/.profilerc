@@ -14,7 +14,6 @@ path_munge() {
         done
 }
 
-# Sensible $PATH should include user binary directories.
 # Add paths to $MANPATH if they exist.
 # Keeps a trailing empty component so man(1) appends its default search path.
 manpath_munge() {
@@ -27,6 +26,7 @@ manpath_munge() {
         export MANPATH
 }
 
+# Sensible $PATH should include user binary directories.
 #   pipx uses $HOME/.local/bin
 path_munge "$HOME/.bin" "$HOME/bin" "$HOME/.local/bin"
 
