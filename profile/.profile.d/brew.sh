@@ -27,6 +27,8 @@ command -v brew >/dev/null 2>&1 && src_files "$(brew --repository)/Library/Homeb
 
 # GNU coreutils
 path_munge "${HOMEBREW_PREFIX:-/opt/homebrew}/opt/coreutils/libexec/gnubin"
+manpath_munge "${HOMEBREW_PREFIX:-/opt/homebrew}/opt/coreutils/libexec/gnuman"
 
 # GNU sed
 path_munge "${HOMEBREW_PREFIX:-/opt/homebrew}/opt/gnu-sed/libexec/gnubin"
+manpath_munge "${HOMEBREW_PREFIX:-/opt/homebrew}/opt/gnu-sed/libexec/gnuman"
