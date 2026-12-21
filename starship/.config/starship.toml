@@ -1,6 +1,6 @@
 # Minimal starship config matching grml prompt
 command_timeout = 2000
-format = "$status$sudo$username$hostname$directory$git_branch$git_state$git_status${custom.git_worktree}${custom.github_pr}$aws$kubernetes$direnv$line_break$character"
+format = "$status$sudo$username$hostname$directory$git_branch$git_state$git_status${custom.git_worktree}$aws$kubernetes$direnv$line_break$character"
 right_format = "$cmd_duration$jobs"
 add_newline = true
 
@@ -62,14 +62,6 @@ when = "[ -f \"$(git rev-parse --show-toplevel 2>/dev/null)/.git\" ]"
 format = " [⎇ $output]($style)"
 style = "bold yellow"
 command = "git rev-parse --show-toplevel 2>/dev/null | xargs basename"
-
-[custom.github_pr]
-command = '''
-bkt --ttl=5m --scope="$(git rev-parse --show-toplevel):$(git branch --show-current)" -- gh pr view --json number,url --jq '.url + " " + (.number | tostring)' 2>/dev/null |
-  { read -r url number; [ -n "$url" ] && printf '\033[1;96m\033]8;;%s\033\\[git:PR#%s]\033]8;;\033\\\033[0m' "$url" "$number"; }
-'''
-when = "git rev-parse --is-inside-work-tree 2>/dev/null"
-format = "( $output)"
 
 [kubernetes]
 disabled = false
