@@ -3,3 +3,11 @@
 # which breaks Homebrew priority (user binaries should come first).
 # grml zshrc checks this variable before invoking path_helper (~/.zshrc:519).
 export NOPATHHELPER=1
+
+# Homebrew completions must be in fpath before grml runs compinit, which is
+# earlier than ~/.profile.d/brew.sh (sourced via .zshrc.local).
+# https://docs.brew.sh/Shell-Completion
+for _brew_prefix in /opt/homebrew /usr/local /home/linuxbrew/.linuxbrew; do
+  [[ -d $_brew_prefix/share/zsh/site-functions ]] && fpath=($_brew_prefix/share/zsh/site-functions $fpath) && break
+done
+unset _brew_prefix
