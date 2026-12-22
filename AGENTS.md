@@ -23,6 +23,20 @@ Instructions for coding agents working in this repository.
 - Upgrade vim-plug itself: `:PlugUpgrade`
 - Plugin configuration is in `vim/.vimrc` (lines 177-233) - <https://github.com/junegunn/vim-plug>
 
+## Gotchas
+
+### zsh: startup order
+
+`zsh/.zshrc` is the grml config. Its order is `.zshrc.pre`, then grml (which runs `compinit`),
+then `.zshrc.local`. `.zshrc.local` sources `~/.profile.d` and `~/.zshrc.d`, so those files run
+after `compinit`.
+
+- Add to `fpath` only in `zsh/.zshrc.pre`. An `fpath` or `FPATH` change in `.zshrc.local`,
+  `.profile.d`, or `.zshrc.d` is too late. Completions from that directory are not registered,
+  and zsh falls back to file completion.
+- Do not add a second `compinit`. It costs start-up time and discards earlier `compdef` calls.
+- To check: `print $_comps[just]` prints `_just`. After a change, run `rm -f ~/.zcompdump* && exec zsh`.
+
 ## Code Style Guidelines
 
 ### General
