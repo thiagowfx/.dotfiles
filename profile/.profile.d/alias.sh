@@ -21,12 +21,23 @@ if command -v direnv >/dev/null 2>&1; then
 	alias de='if [ -f .envrc.local ]; then direnv edit .envrc.local; else direnv edit .envrc; fi'
 fi
 
-# PROMPT.md
+# PROMPT.md: edit the nearest one walking up from $PWD, like direnv.
+# If none exists, create one in $PWD.
 dp() {
-	if [ ! -f PROMPT.md ]; then
-		printf '%s\n' '- [ ] ' >PROMPT.md
+	_dp_dir=$PWD
+	while [ ! -f "$_dp_dir/PROMPT.md" ]; do
+		if [ "$_dp_dir" = / ] || [ -z "$_dp_dir" ]; then
+			_dp_dir=$PWD
+			break
+		fi
+		_dp_dir=${_dp_dir%/*}
+		[ -n "$_dp_dir" ] || _dp_dir=/
+	done
+	if [ ! -f "$_dp_dir/PROMPT.md" ]; then
+		printf '%s\n' '- [ ] ' >"$_dp_dir/PROMPT.md"
 	fi
-	"$EDITOR" PROMPT.md
+	"$EDITOR" "$_dp_dir/PROMPT.md"
+	unset _dp_dir
 }
 
 # misspellings
