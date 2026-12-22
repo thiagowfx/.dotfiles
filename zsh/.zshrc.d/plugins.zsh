@@ -1,8 +1,5 @@
 #!/bin/zsh
 
-# homebrew
-(( $+commands[brew] )) && FPATH="$(brew --prefix)/share/zsh/site-functions:${FPATH}"
-
 # unclutter your .profile: load/unload env depending on the current directory
 # https://direnv.net/
 (( $+commands[direnv] )) && eval "$(direnv hook zsh)"
