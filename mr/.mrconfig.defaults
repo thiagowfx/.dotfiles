@@ -20,6 +20,8 @@ wip =
  if [ -z "$def" ]; then if git show-ref --verify --quiet refs/heads/main; then def=main; elif git show-ref --verify --quiet refs/heads/master; then def=master; fi; fi
  if [ -n "$def" ] && [ "$cur" != "$def" ]; then reasons="$reasons branch:$cur"; fi
  extra=$(git for-each-ref --format='%(refname:short)' refs/heads | grep -vx "$cur" | grep -vx "$def" || true)
+ # Branches in `git config mr.wip-ignore-branches` (space/comma separated) never count as extra.
+ if [ -n "$extra" ]; then for b in $(git config --get mr.wip-ignore-branches | tr ',' ' '); do extra=$(printf '%s\n' "$extra" | grep -vxF "$b" || true); done; fi
  if [ -n "$extra" ]; then reasons="$reasons +branches"; fi
  if [ -n "$(git status --porcelain)" ]; then reasons="$reasons dirty"; fi
  if [ -n "$reasons" ]; then printf '%s [%s]\n' "${b}${MR_REPO}${r}" "${reasons# }"; fi
