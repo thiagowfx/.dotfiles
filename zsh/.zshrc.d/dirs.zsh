@@ -3,7 +3,7 @@
 # Hashed directories.
 # keep-sorted start
 hash -d anki=~/Library/Application\ Support/Anki2/Thiago
-hash -d blog=~/Workspace/perrotta.dev
+hash -d blog=~/src/github.com/thiagowfx/thiagowfx.github.io
 hash -d dotfiles=~/.dotfiles
 hash -d icloud=~/Library/Mobile\ Documents/com~apple~CloudDocs
 hash -d logseq=~/Library/Mobile\ Documents/iCloud~com~logseq~logseq/Documents
