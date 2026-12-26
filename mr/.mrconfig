@@ -9,7 +9,7 @@ checkout = git clone 'git@github.com:thiagowfx/.dotfiles.git' '.dotfiles'
 checkout = git clone 'git@github.com:thiagowfx/adventofcode' 'adventofcode'
 skip = lazy
 
-[workspace/homebrew-taps]
+[src/github.com/thiagowfx/homebrew-taps]
 checkout = git clone 'git@github.com:thiagowfx/homebrew-taps' 'homebrew-taps'
 skip = lazy
 
