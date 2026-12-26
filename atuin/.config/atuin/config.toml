@@ -348,7 +348,7 @@ enabled = true
 
 ## Also capture what each tool call was given and returned (commands and their output,
 ## files read and written), with secrets redacted. Off keeps only each tool's name.
-# capture_tools = true
+capture_tools = true
 
 ## The rest are settings for `atuin threads resume`, the picker over captured threads.
 ## It follows the history search's style, invert, show_preview, max_preview_height,
