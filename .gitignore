@@ -31,6 +31,8 @@ vim/.vim/plugged
 
 pkg/
 src/
+# The ghq package stows into ~/src.
+!ghq/src/
 
 ### macOS ###
 # General
