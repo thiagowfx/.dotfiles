@@ -200,6 +200,10 @@
 	pushInsteadOf = "https://github.com/"
 # keep-sorted end
 
+# ghq: remote repository manager. https://github.com/x-motemen/ghq
+[ghq]
+	root = ~/src
+
 # Import corp configs if any.
 [include]
 	path = .gitconfig_corp
