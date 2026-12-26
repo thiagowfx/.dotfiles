@@ -1,7 +1,7 @@
 #!/usr/bin/env just --justfile
 # https://github.com/casey/just
 
-packages := "apk atuin bash claude espanso gh ghostty git gitui herdr hunk i3 lf mr nvim pacman pi profile ssh starship sway tmux vim vscode worktrunk x11 zsh"
+packages := "apk atuin bash claude espanso gh ghostty ghq git gitui herdr hunk i3 lf mr nvim pacman pi profile ssh starship sway tmux vim vscode worktrunk x11 zsh"
 # Top-level directories that are not stow packages.
 packages_no_stow := "scripts ssh_auto_tmux vendor"
 [private]
@@ -38,6 +38,7 @@ stow:
         [espanso]="/Applications/Espanso.app/Contents/MacOS/espanso"
         [gh]="gh"
         [ghostty]="ghostty"
+        [ghq]="ghq"
         [git]="git"
         [gitui]="gitui"
         # The herdr package ships the Herdr.app (GUI) config, so gate on the
@@ -73,6 +74,9 @@ stow:
     done
 
     stow_packages=""
+    # The ghq package owns files under ~/src; the directory must be real,
+    # not a stow-folded symlink into this repo.
+    mkdir -p ~/src
     for pkg in {{ packages }}; do
         binary="${package_binaries[$pkg]:-}"
         if [[ -z "$binary" ]]; then
