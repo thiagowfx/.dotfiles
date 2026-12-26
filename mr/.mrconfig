@@ -25,6 +25,6 @@ skip = lazy
 checkout = git clone 'git@github.com:thiagowfx/pre-commit-hooks' 'pre-commit-hooks'
 skip = lazy
 
-[workspace/skills]
+[src/github.com/thiagowfx/skills]
 checkout = git clone 'git@github.com:thiagowfx/skills' 'skills'
 skip = lazy
