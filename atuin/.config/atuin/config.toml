@@ -234,9 +234,12 @@ keymap_mode = "vim-insert"
 
 ## Set commands that will be completely ignored from stats
 ignored_commands = [
+  "..",
   "cd",
   "l",
+  "la",
   "ls",
+  "pwd",
   "z",
 ]
 
