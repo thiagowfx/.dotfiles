@@ -3,13 +3,6 @@
 [ghq](https://github.com/x-motemen/ghq) root (`ghq.root` in `~/.gitconfig`).
 Cloned repos live here in ghq's canonical `<host>/<owner>/<repo>` layout.
 
-## Layout
-
-- `github.com/thiagowfx/` — personal repos.
-  `.dotfiles` there is a symlink to `~/.dotfiles`, so `cd ~thiagowfx/.dotfiles`
-  works and `ghq list` sees the repo. `perrotta.dev` is a symlink alias for
-  `thiagowfx.github.io`. The `Justfile` here recreates both links (`just`).
-
 ## Usage
 
 - Clone: `ghq get <owner>/<repo>` (or a full URL).
@@ -20,5 +13,4 @@ Cloned repos live here in ghq's canonical `<host>/<owner>/<repo>` layout.
 
 ## Notes
 
-- `~/Workspace` is scratch only (`tries/`, `tries-ai/`).
 - mr (`~/.mrconfig`) entries point at ghq paths; both tools coexist.
