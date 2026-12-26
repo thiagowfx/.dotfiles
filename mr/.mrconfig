@@ -28,3 +28,7 @@ skip = lazy
 [src/github.com/thiagowfx/skills]
 checkout = git clone 'git@github.com:thiagowfx/skills' 'skills'
 skip = lazy
+
+[src/gitlab.alpinelinux.org/alpine/aports]
+checkout = git clone 'git@gitlab.alpinelinux.org:thiagowfx/aports.git' 'aports' && git -C 'aports' remote add upstream 'https://gitlab.alpinelinux.org/alpine/aports.git'
+skip = lazy
