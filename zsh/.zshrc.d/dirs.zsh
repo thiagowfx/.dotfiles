@@ -8,5 +8,6 @@ hash -d dotfiles=~/.dotfiles
 hash -d icloud=~/Library/Mobile\ Documents/com~apple~CloudDocs
 hash -d logseq=~/Library/Mobile\ Documents/iCloud~com~logseq~logseq/Documents
 hash -d obsidian=~/Library/Mobile\ Documents/iCloud~md~obsidian/Documents
+hash -d src=~/src
 hash -d thiagowfx=~/src/github.com/thiagowfx
 # keep-sorted end
