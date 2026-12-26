@@ -5,7 +5,7 @@ include = cat ~/.mrconfig.defaults
 [.dotfiles]
 checkout = git clone 'git@github.com:thiagowfx/.dotfiles.git' '.dotfiles'
 
-[workspace/adventofcode]
+[src/github.com/thiagowfx/adventofcode]
 checkout = git clone 'git@github.com:thiagowfx/adventofcode' 'adventofcode'
 skip = lazy
 
@@ -21,7 +21,7 @@ skip = lazy
 checkout = git clone 'git@github.com:thiagowfx/thiagowfx.github.io.git' 'thiagowfx.github.io'
 skip = lazy
 
-[workspace/pre-commit-hooks]
+[src/github.com/thiagowfx/pre-commit-hooks]
 checkout = git clone 'git@github.com:thiagowfx/pre-commit-hooks' 'pre-commit-hooks'
 skip = lazy
 
