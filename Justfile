@@ -1,7 +1,7 @@
 #!/usr/bin/env just --justfile
 # https://github.com/casey/just
 
-packages := "apk atuin bash claude espanso gh ghostty ghq git gitui herdr hunk i3 lf mr nvim pacman pi profile ssh starship sway tmux vim vscode worktrunk x11 zsh"
+packages := "apk atuin bash claude espanso gh ghostty ghq git gitui golang herdr hunk i3 lf mr nvim pacman pi profile ssh starship sway tmux vim vscode worktrunk x11 zsh"
 # Top-level directories that are not stow packages.
 packages_no_stow := "scripts ssh_auto_tmux vendor"
 [private]
@@ -41,6 +41,7 @@ stow:
         [ghq]="ghq"
         [git]="git"
         [gitui]="gitui"
+        [golang]="go"
         # The herdr package ships the Herdr.app (GUI) config, so gate on the
         # .app rather than the herdr-core CLI binary.
         [herdr]="/Applications/Herdr.app/Contents/MacOS/Herdr"
