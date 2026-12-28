@@ -58,7 +58,10 @@ stow:
         [sway]="sway"
         [tmux]="tmux"
         [vim]="vim"
-        [vscode]="code"
+        # The vscode package only ships the macOS config path
+        # (Library/Application Support/Code); Linux VS Code reads
+        # ~/.config/Code, so gate on the .app rather than the code binary.
+        [vscode]="/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code"
         [worktrunk]="wt"
         [x11]="X"
         [zsh]="zsh"
@@ -218,7 +221,14 @@ configure-macos:
 
 [doc('Bootstrap environment (install Xcode Command Line Tools and configure macOS)')]
 [group('bootstrap')]
+[macos]
 bootstrap: xcode-command-line-tools configure-macos
+
+[doc('Bootstrap environment (no-op: bootstrap is macOS-only)')]
+[group('bootstrap')]
+[linux]
+bootstrap:
+    @echo "bootstrap is macOS-only, nothing to do on Linux"
 
 [doc('Install dotfiles and bootstrap environment')]
 [group('install')]

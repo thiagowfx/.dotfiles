@@ -6,8 +6,9 @@ export NOPATHHELPER=1
 
 # Homebrew completions must be in fpath before grml runs compinit, which is
 # earlier than ~/.profile.d/brew.sh (sourced via .zshrc.local).
+# Probe the same prefixes as profile/.profile.d/brew.sh.
 # https://docs.brew.sh/Shell-Completion
-for _brew_prefix in /opt/homebrew /usr/local; do
+for _brew_prefix in /opt/homebrew /usr/local /home/linuxbrew/.linuxbrew "$HOME/.linuxbrew"; do
   [[ -d $_brew_prefix/share/zsh/site-functions ]] && fpath=($_brew_prefix/share/zsh/site-functions $fpath) && break
 done
 unset _brew_prefix
