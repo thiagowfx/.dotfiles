@@ -74,7 +74,7 @@ repos:
     hooks:
       - id: misspell
   - repo: https://github.com/google/keep-sorted
-    rev: d1b8264a6fc98800ba7848a806f4e95b349465fe # frozen: v0.11.1
+    rev: 2073fa43223dc41f12a10a024ea7f4295e0ae6cb # frozen: v0.12.0
     hooks:
       - id: keep-sorted
   - repo: https://github.com/google/yamlfmt
@@ -106,7 +106,7 @@ repos:
     hooks:
       - id: actionlint
   - repo: https://github.com/shellcheck-py/shellcheck-py
-    rev: a6564f5d57444e123433a5c9af733e3975c77229 # frozen: v0.11.0.1-1
+    rev: 8dc88d495a00d8777322d609d3bbeb32fe16bfda # frozen: v0.12.0.1
     hooks:
       - id: shellcheck
         exclude: \.zsh$
@@ -125,7 +125,7 @@ repos:
         entry: cmd --githook pre-push
         exclude: ^nvim/.config/nvim/lazy-lock\.json$
   - repo: https://github.com/woodruffw/zizmor-pre-commit
-    rev: c7d31dc612dffdd4d3b2f2b88b9660d3ab057ee8 # frozen: v1.33.1
+    rev: a8821fe59d8acea05adef9c37bbe982230518200 # frozen: v1.34.0
     hooks:
       - id: zizmor
   - repo: https://github.com/zimbatm/mdsh.git
